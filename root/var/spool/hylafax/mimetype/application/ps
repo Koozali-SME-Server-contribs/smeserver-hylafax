@@ -1,0 +1,4 @@
+#!/bin/sh
+#/application/ps
+# convert PS attachment to Postscript for Hylafax to send
+echo $1

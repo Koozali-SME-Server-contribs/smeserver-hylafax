@@ -1,0 +1,34 @@
+#! /usr/bin/perl -w
+use esmith::Build::CreateLinks qw(:all);
+# our event specific for updating with yum without reboot
+my $event = 'smeserver-hylafax-update';
+#add here the path to your templates needed to expand
+#see the /etc/systemd/system-preset/49-koozali.preset should be present for systemd integration on all your yum update event
+
+foreach my $file (qw(
+                /etc/systemd/system-preset/49-koozali.preset
+                /etc/hylafax/hyla.conf
+                /usr/lib/systemd/system/hylafax.service
+))
+{
+    templates2events( $file, $event );
+}
+#action needed in case we have a systemd unit
+event_link('systemd-default', $event, '10');
+event_link('systemd-reload', $event, '50');
+#action specific to this package
+#event_link('action', $event, '30');
+#services we need to restart
+safe_symlink('restart',"root/etc/e-smith/events/$event/services2adjust/hylafax");
+#safe_symlink('restart',"root/etc/e-smith/events/$event/services2adjust/hylafax-faxgetty"); - not needed apparently
+
+#and Server Manager panel link
+#panel_link('somefunction', 'manager');
+
+
+# Runlevel init links  - SME9
+#service_link_enhanced("hylafax", "S95", "7");
+#service_link_enhanced("hylafax", "K21", "6");
+#service_link_enhanced("hylafax", "K21", "0");
+#service_link_enhanced("hylafax", "K21", "1");
+

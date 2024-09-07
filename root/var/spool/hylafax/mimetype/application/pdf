@@ -1,0 +1,4 @@
+#!/bin/sh
+#/application/pdf
+# convert PDF attachment to Postscript for Hylafax to send
+pdf2ps $1 -

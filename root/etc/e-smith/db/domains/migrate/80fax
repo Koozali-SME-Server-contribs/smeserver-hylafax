@@ -1,0 +1,11 @@
+{
+    my $fax = $DB->get('fax')
+        || $DB->new_record('fax', {type => 'domain'});
+
+    my $de = $fax->prop('Description');
+    return "" if $de;
+
+    $fax->set_prop('Content', 'Primary');
+    $fax->set_prop('Description', 'Domain for Sending Faxes');
+    $fax->set_prop('Nameservers', 'localhost');
+}

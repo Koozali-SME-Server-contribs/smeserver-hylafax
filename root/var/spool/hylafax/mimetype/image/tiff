@@ -1,0 +1,4 @@
+#!/bin/sh
+#/image/tif
+# convert TIF attachment to Postscript for Hylafax to send
+/usr/bin/tiff2ps $1

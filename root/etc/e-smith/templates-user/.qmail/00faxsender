@@ -1,0 +1,7 @@
+{
+    if ($USERNAME)
+    {
+      return "| /etc/hylafax/etc/mailfax ; exit 99"
+        if ($USERNAME eq 'faxsender');
+    }
+}
