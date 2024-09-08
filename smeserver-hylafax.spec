@@ -4,7 +4,7 @@
 
 %define name smeserver-hylafax
 %define version 0.9
-%define release 16
+%define release 17
 Summary: Set up hylafax for sending and receiving facsimiles.
 Name: %{name}
 Version: %{version}
@@ -17,8 +17,8 @@ Source: %{name}-%{version}.tar.xz
 
 BuildRoot: /var/tmp/%{name}-%{version}
 BuildArchitectures: noarch
-BuildRequires: e-smith-devtools >= 1.13.1-03
-Requires:  e-smith-release >= 7.1
+BuildRequires: smeserver-devtools >= 1.13.1-03
+Requires: smeserver-release >= 7.1
 Requires:  hylafax >= 4.3
 AutoReqProv: no
 
@@ -26,6 +26,9 @@ AutoReqProv: no
 HylaFAX is an enterprise-class system for sending and receiving facsimiles
 
 %changelog
+* Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 0.9-17.sme
+- Fix e-smith references in smeserver-hylafax [SME: 12732]
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 0.9-16.sme
 - Roll up patches and move to git repo [SME: 12338]
 
